@@ -61,7 +61,7 @@ const TIMING = {
 const HERO_LINE1_TEXT = "Hey, I'm Andy";
 const HERO_NAME = "Andy";
 const HERO_LINE2_TEXT =
-  "I design intelligent systems for complex problems, letting curiosity guide me into unfamiliar spaces";
+  "I design intelligent systems for complex, real-world problems that adapt to how people think and work across cultures.";
 
 /**
  * Renders the "Older work" section with staggered fade-in cards.
