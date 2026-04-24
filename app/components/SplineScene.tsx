@@ -73,7 +73,7 @@ export default function SplineScene() {
       height / 2,
       height / -2,
       -50000,
-      10000
+      10000,
     );
     camera.position.set(0, 0, 20);
     camera.lookAt(0, 0, 0);
@@ -111,7 +111,7 @@ export default function SplineScene() {
       pivotGroup.rotation.y = THREE.MathUtils.degToRad(TILT_Y_DEG);
 
       // Offset toward bottom-right so the model doesn't occlude center content
-      pivotGroup.position.set(width * 0.2, -height * 0.05, 0);
+      pivotGroup.position.set(width * 0.2, -height * 0.01, 0);
     });
 
     const handleResize = () => {
@@ -153,5 +153,7 @@ export default function SplineScene() {
     };
   }, []);
 
-  return <div ref={containerRef} className="h-screen w-full" />;
+  return (
+    <div ref={containerRef} className="absolute inset-x-0 top-0 h-[108%]" />
+  );
 }

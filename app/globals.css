@@ -34,6 +34,8 @@
   --color-brand-primary-muted: var(--accent-primary-muted);
   --color-brand-secondary-muted: var(--accent-secondary-muted);
 
+  --color-error: var(--error);
+
   --color-surface-1: var(--surface-1);
   --color-surface-2: var(--surface-2);
   --color-surface-3: var(--surface-3);
@@ -116,6 +118,8 @@
   --surface-inverted-2: var(--neutral-400);
 
   --stroke: oklch(from var(--neutral-700) l c h / 0.25);
+
+  --error: oklch(0.7249 0.1732 12.71);
 }
 
 [data-theme="light"] {
@@ -138,6 +142,8 @@
   --accent-secondary: var(--brand-secondary);
   --accent-primary-muted: var(--brand-primary-muted);
   --accent-secondary-muted: var(--brand-secondary-muted);
+
+  --error: var(--error);
 }
 
 /* Mobile breakpoint — covers both portrait and landscape phone orientations */

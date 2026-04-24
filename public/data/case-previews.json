@@ -1,18 +1,18 @@
 [
   {
     "id": "flight-ops",
-    "title": "From slow, reactive decisions to end-to-end optimization",
+    "title": "From reactive fixes to end-to-end optimization",
     "year": "2025",
     "tags": ["Airline Ops", "Enterprise UX"],
     "caseSummary": "Designing a rules-based recovery workflow for high-stakes airline operations",
     "impact": ["~75% faster repairs", "$18-22M recovered value"],
-    "status": "confidential"
+    "status": "password-protected"
   },
   {
     "id": "offshore-logistics",
     "title": "Rethinking offshore planning with AI-powered decision support",
     "year": "2025",
-    "tags": ["Offshore Logistics", "AI Design + Dev"],
+    "tags": ["Offshore Logistics", "UX Design + Dev"],
     "caseSummary": "Designing an AI-powered planning system for real-time logistics optimization in offshore operations",
     "impact": ["Improved On-time delivery", "Reduced non-productive time"],
     "status": "confidential"
@@ -21,9 +21,39 @@
     "id": "control-room-optimization",
     "title": "Enabling real-time operational intelligence in AI-powered control rooms",
     "year": "2026",
-    "tags": ["Offshore Ops", "AI Design + Dev"],
+    "tags": ["Offshore Ops", "UX Design + Dev"],
     "caseSummary": "Operationalizing AI in control room workflows to enable real-time decision-making at scale",
     "impact": ["Reduced production losses", "Improved operational efficiency"],
     "status": "confidential"
+  },
+  {
+    "id": "insights",
+    "title": "Empowering educators with data-driven insights",
+    "year": "2023",
+    "tags": ["EdTech", "Product Redesign"],
+    "caseSummary": "Redesigning how teachers access and utilize student data to support personalized learning",
+    "impact": ["Improved site navigation", "~90% success on key tasks"],
+    "status": "public",
+    "confidentialVisuals": false
+  },
+  {
+    "id": "arbimon",
+    "title": "Streamlining bioacoustic discovery for conservation researchers",
+    "year": "2022",
+    "tags": ["Conservation Tech", "UX/UI Redesign"],
+    "caseSummary": "Improving workflow efficiency in a bioacoustics visualization platform for wildlife conservation",
+    "impact": ["Reduced redundant clicks", "Streamlined recording analysis"],
+    "status": "public",
+    "confidentialVisuals": false
+  },
+  {
+    "id": "amplifi",
+    "title": "Helping households take control of their energy costs",
+    "year": "2022",
+    "tags": ["Energy / Sustainability", "Product Design"],
+    "caseSummary": "Mobile application for monitoring and optimizing household energy consumption",
+    "impact": ["4 → 1 concept funnel", "3 validated personas"],
+    "status": "public",
+    "confidentialVisuals": false
   }
 ]

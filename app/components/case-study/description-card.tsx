@@ -28,17 +28,33 @@ import {
 } from "framer-motion";
 import { useEffect, useState, useRef } from "react";
 import CaseButton from "./case-button";
+import type { CaseStatus } from "@/app/hooks/types";
 
 interface DescriptionCardProps {
+  id: string;
   tags: string[];
   year: string;
   caseTitle: string;
   caseSummary: string;
   impact: string[];
-  status: "confidential" | "public";
+  status: CaseStatus;
   className?: string;
   textX?: MotionValue<string>;
 }
+
+/**
+ * Label shown on the CTA for each publishable status.
+ *
+ * Why:
+ * Centralizes the affordance copy so password-protected and confidential
+ * states stay distinct — recruiters should immediately understand which
+ * action the click will trigger (open modal vs open email).
+ */
+const CTA_LABEL_BY_STATUS: Record<CaseStatus, string> = {
+  public: "View Case Study",
+  confidential: "Contact me",
+  "password-protected": "Enter password",
+};
 
 /**
  * Renders the case-study description content block.
@@ -52,6 +68,7 @@ interface DescriptionCardProps {
  * - Accepts empty arrays/strings while preview data is loading
  */
 export default function DescriptionCard({
+  id,
   tags,
   year,
   caseTitle,
@@ -175,9 +192,11 @@ export default function DescriptionCard({
         style={ctaMotionStyles}
       >
         <CaseButton
-          label={status === "confidential" ? "Contact me" : "View Case Study"}
-          href="/case-studies/flight-ops"
+          label={CTA_LABEL_BY_STATUS[status]}
+          href={`/case-studies/${id}`}
           status={status}
+          slug={id}
+          caseTitle={caseTitle}
         />
       </motion.div>
     </div>

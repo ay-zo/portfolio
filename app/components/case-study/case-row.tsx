@@ -34,6 +34,7 @@ import { cn } from "@/app/lib/utils";
 import DescriptionCard from "./description-card";
 import Mockup from "./mockup";
 import { useCasePreview } from "../../hooks/use-case-previews";
+import type { CaseStatus } from "@/app/hooks/types";
 
 interface CaseRowProps {
   id: string;
@@ -88,14 +89,13 @@ export default function CaseRow({ id, align }: CaseRowProps) {
   const rowOpacity = useTransform(scrollYProgress, [0, 0.4], [0, 1]);
 
   const descriptionCardProps = {
+    id,
     tags: casePreview?.tags || [],
     year: casePreview?.year || "",
     caseTitle: casePreview?.title || "",
     caseSummary: casePreview?.caseSummary || "",
     impact: casePreview?.impact || [],
-    status: (casePreview?.status || "confidential") as
-      | "confidential"
-      | "public",
+    status: (casePreview?.status || "confidential") as CaseStatus,
     textX: descriptionTextX,
   };
 
@@ -114,7 +114,12 @@ export default function CaseRow({ id, align }: CaseRowProps) {
         )}
         style={{ x: mockupX }}
       >
-        <Mockup className="w-full h-full" id={id} align={align} />
+        <Mockup
+          className="w-full h-full"
+          id={id}
+          align={align}
+          confidentialVisuals={casePreview?.confidentialVisuals !== false}
+        />
       </motion.div>
 
       {/* Description card — always below mockup in portrait mobile */}

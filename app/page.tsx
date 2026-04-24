@@ -31,16 +31,18 @@
 
 "use client";
 
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform, useInView } from "framer-motion";
 import { useEffect, useState, useCallback, useRef } from "react";
 import SplineScene from "./components/SplineScene";
 import CaseRow from "./components/case-study/case-row";
 import { useCasePreviews } from "./hooks/use-case-previews";
+import type { CasePreview } from "./hooks/types";
 import ScrollIndicator from "./components/scroll-indicator";
 import LoadingScreen from "./components/loading-screen";
 import TypewriterText from "./components/typewriter-text";
 import { useEntryAnimation } from "./context/entry-animation-context";
 import Footer from "./components/footer";
+import MiniCaseCard from "./components/case-study/mini-case-card";
 
 /**
  * Stagger delays (in seconds from the moment loading completes).
@@ -60,6 +62,58 @@ const HERO_LINE1_TEXT = "Hey, I'm Andy";
 const HERO_NAME = "Andy";
 const HERO_LINE2_TEXT =
   "I design intelligent systems for complex problems, letting curiosity guide me into unfamiliar spaces";
+
+/**
+ * Renders the "Older work" section with staggered fade-in cards.
+ *
+ * Behavior:
+ * - Cards fade in and slide up when the section scrolls into view
+ * - Each card staggers by 0.1s for a cascading entrance
+ * - Desktop: horizontal 1x3 row layout
+ * - Mobile: vertical 3x1 column layout
+ */
+function OlderWorkSection({
+  casePreviews,
+}: {
+  casePreviews: CasePreview[] | undefined;
+}) {
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(sectionRef, { once: true, amount: 0.15 });
+
+  return (
+    <div
+      ref={sectionRef}
+      className="flex flex-col px-6 lg:px-6 w-full gap-4 items-center justify-center"
+    >
+      <motion.h2
+        className="text-label-lg leading-label-lg font-label uppercase flex flex-row items-center gap-2 w-full pl-1"
+        initial={{ opacity: 0, y: 16 }}
+        animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+        transition={{ duration: 0.5, ease: "easeOut" }}
+      >
+        <p className="text-nowrap">Older work</p>
+        <div className="w-full h-px bg-stroke" />
+      </motion.h2>
+      <div className="flex flex-col lg:flex-row gap-6 lg:gap-4 w-full lg:h-118">
+        {casePreviews?.map((casePreview, i) => (
+          <motion.div
+            key={casePreview.id}
+            className="w-full lg:w-1/3 h-72 lg:h-full"
+            initial={{ opacity: 0, y: 24 }}
+            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+            transition={{
+              duration: 0.5,
+              delay: 0.1 + i * 0.1,
+              ease: "easeOut",
+            }}
+          >
+            <MiniCaseCard {...casePreview} />
+          </motion.div>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 /**
  * Renders the landing page.
@@ -167,7 +221,7 @@ export default function Home() {
         />
       </motion.div>
 
-      <div className="relative flex min-h-screen max-h-screen w-full items-center justify-center overflow-hidden font-sans">
+      <div className="relative flex min-h-screen max-h-screen w-full items-center justify-center font-sans">
         {/* SplineScene — fades in after loading completes; hidden on mobile */}
         <motion.div
           className="absolute inset-0 hidden lg:block"
@@ -179,7 +233,12 @@ export default function Home() {
             ease: "easeOut",
           }}
         >
-          <SplineScene />
+          <motion.div
+            className="w-full h-full"
+            style={{ opacity: heroDecorationOpacity }}
+          >
+            <SplineScene />
+          </motion.div>
         </motion.div>
 
         <div className="absolute bottom-0 left-0 w-full h-full flex">
@@ -263,8 +322,8 @@ export default function Home() {
         </motion.div>
       </div>
 
-      <div className="flex flex-col items-center justify-center w-full h-full py-10 gap-8">
-        {casePreviews?.map((casePreview, i) => (
+      <div className="flex flex-col items-center justify-center w-full h-full pt-10 gap-8 pb-8">
+        {casePreviews?.slice(0, 3).map((casePreview, i) => (
           <div
             key={casePreview.id}
             id={i === 0 ? "work" : undefined}
@@ -278,6 +337,7 @@ export default function Home() {
           </div>
         ))}
       </div>
+      <OlderWorkSection casePreviews={casePreviews?.slice(3, 6)} />
 
       <Footer />
     </div>
