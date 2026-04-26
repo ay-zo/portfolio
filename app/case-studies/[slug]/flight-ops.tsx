@@ -476,8 +476,8 @@ export default function FlightOpsCaseStudy() {
 
       {/* ——— Next Case / Navigation ——— */}
       <NextCaseNav
-        nextSlug="insights"
-        nextTitle="Redesigning Learning Analytics for Decisive Teaching"
+        nextSlug="offshore-logistics"
+        nextTitle="Building an AI-powered decision system for offshore logistics"
       />
     </CaseStudyPage>
   );

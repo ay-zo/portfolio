@@ -25,6 +25,7 @@ import { use } from "react";
 import { notFound } from "next/navigation";
 import InsightsCaseStudy from "./insights";
 import FlightOpsCaseStudy from "./flight-ops";
+import OffshoreLogisticsCaseStudy from "./offshore-logistics";
 import ArbimonCaseStudy from "./arbimon";
 import AmplifiCaseStudy from "./amplifi";
 
@@ -39,6 +40,7 @@ import AmplifiCaseStudy from "./amplifi";
 const CASE_STUDIES: Record<string, React.ComponentType> = {
   insights: InsightsCaseStudy,
   "flight-ops": FlightOpsCaseStudy,
+  "offshore-logistics": OffshoreLogisticsCaseStudy,
   arbimon: ArbimonCaseStudy,
   amplifi: AmplifiCaseStudy,
 };

@@ -22,7 +22,7 @@
 import { NextRequest } from "next/server";
 import { signUnlockToken, unlockCookieName } from "./_token/sign";
 
-const SUPPORTED_SLUGS = new Set(["flight-ops"]);
+const SUPPORTED_SLUGS = new Set(["flight-ops", "offshore-logistics"]);
 const COOKIE_MAX_AGE_SECONDS = 60 * 60 * 24 * 30;
 
 /**

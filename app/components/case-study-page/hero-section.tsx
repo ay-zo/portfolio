@@ -318,8 +318,8 @@ function BackdropHero({
       {/* Title block bottom padding: compact on portrait-mobile (shorter
           hero) to keep text from being clipped, full editorial spacing on
           landscape and lg+ where the hero fills the viewport. */}
-      <div className="relative h-full flex flex-col justify-end pb-6 landscape:pb-12 lg:pb-48">
-        <div className="w-full max-w-240 mx-auto px-6 lg:px-8">
+      <div className="relative h-full flex flex-col justify-end pb-6 landscape:pb-12">
+        <div className="w-full max-w-240 mx-auto px-6 lg:px-8 lg:pb-24">
           <TitleBlock title={title} subtitle={subtitle} metadata={metadata} />
         </div>
       </div>
