@@ -11,14 +11,30 @@ import { useEffect, useState } from "react";
 export default function AuroraCursor() {
   const shouldReduceMotion = useReducedMotion();
   const [isVisible, setIsVisible] = useState(false);
-
+  const [isFinePointer, setIsFinePointer] = useState(false);
   const [isHoveringInteractive, setIsHoveringInteractive] = useState(false);
 
   const mouseX = useMotionValue(-100);
   const mouseY = useMotionValue(-100);
 
   useEffect(() => {
-    if (shouldReduceMotion) return;
+    const mediaQuery = window.matchMedia("(pointer: fine)");
+
+    const updatePointerType = () => {
+      setIsFinePointer(mediaQuery.matches);
+    };
+
+    updatePointerType();
+
+    mediaQuery.addEventListener("change", updatePointerType);
+
+    return () => {
+      mediaQuery.removeEventListener("change", updatePointerType);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (shouldReduceMotion || !isFinePointer) return;
 
     const handleMove = (e: MouseEvent) => {
       mouseX.set(e.clientX);
@@ -45,45 +61,20 @@ export default function AuroraCursor() {
       window.removeEventListener("mousemove", handleMove);
       window.removeEventListener("mouseleave", handleLeave);
     };
-  }, [mouseX, mouseY, shouldReduceMotion]);
+  }, [mouseX, mouseY, shouldReduceMotion, isFinePointer]);
 
-  const coreBlob = [
-    "44% 56% 52% 48% / 46% 42% 58% 54%",
-    "58% 42% 47% 53% / 39% 61% 39% 61%",
-    "49% 51% 60% 40% / 55% 38% 62% 45%",
-    "61% 39% 43% 57% / 53% 57% 43% 47%",
-    "44% 56% 52% 48% / 46% 42% 58% 54%",
-  ];
+  // const coreBlob = [
+  //   "44% 56% 52% 48% / 46% 42% 58% 54%",
+  //   "58% 42% 47% 53% / 39% 61% 39% 61%",
+  //   "49% 51% 60% 40% / 55% 38% 62% 45%",
+  //   "61% 39% 43% 57% / 53% 57% 43% 47%",
+  //   "44% 56% 52% 48% / 46% 42% 58% 54%",
+  // ];
 
   const cursorX = useSpring(mouseX, { stiffness: 700, damping: 45 });
   const cursorY = useSpring(mouseY, { stiffness: 700, damping: 45 });
 
-  const trailX = useSpring(mouseX, { stiffness: 180, damping: 28 });
-  const trailY = useSpring(mouseY, { stiffness: 180, damping: 28 });
-
-  useEffect(() => {
-    if (shouldReduceMotion) return;
-
-    const handleMove = (e: MouseEvent) => {
-      mouseX.set(e.clientX);
-      mouseY.set(e.clientY);
-      setIsVisible(true);
-    };
-
-    const handleLeave = () => {
-      setIsVisible(false);
-    };
-
-    window.addEventListener("mousemove", handleMove);
-    window.addEventListener("mouseleave", handleLeave);
-
-    return () => {
-      window.removeEventListener("mousemove", handleMove);
-      window.removeEventListener("mouseleave", handleLeave);
-    };
-  }, [mouseX, mouseY, shouldReduceMotion]);
-
-  if (shouldReduceMotion) return null;
+  if (shouldReduceMotion || !isFinePointer) return null;
 
   return (
     <>
