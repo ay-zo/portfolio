@@ -182,7 +182,10 @@ export default function PasswordModal({
         setShowWash(true);
         await wait(WASH_FADE_MS);
         setPhase("navigating");
-        router.push(destination);
+        // Use location.assign instead of router.push so the browser commits
+        // the Set-Cookie header from the unlock API before the proxy middleware
+        // checks for the cookie on the case-study route.
+        window.location.assign(destination);
       } catch {
         setError("Something went wrong. Try again in a moment.");
         setPhase("idle");

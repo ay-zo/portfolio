@@ -30,7 +30,7 @@ import {
   unlockCookieName,
 } from "./app/api/case-password/_token/sign";
 
-const PROTECTED_SLUGS = new Set(["flight-ops"]);
+const PROTECTED_SLUGS = new Set(["flight-ops", "offshore-logistics"]);
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
