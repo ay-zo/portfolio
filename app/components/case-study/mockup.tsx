@@ -31,6 +31,8 @@ interface MockupProps {
    * fails closed toward the safe (sanitized) framing.
    */
   confidentialVisuals?: boolean;
+  /** "cover" fills the tile edge to edge, for non-device visuals. */
+  fit?: "device" | "cover";
 }
 
 export default function Mockup({
@@ -38,6 +40,7 @@ export default function Mockup({
   id,
   align,
   confidentialVisuals = true,
+  fit = "device",
 }: MockupProps) {
   const [gradient, setGradient] = useState<{
     from: string;
@@ -91,12 +94,16 @@ export default function Mockup({
         alt={id}
         className={cn(
           "absolute",
-          "portrait:max-lg:left-1/2 portrait:max-lg:top-1/2 portrait:max-lg:-translate-x-1/2 portrait:max-lg:-translate-y-1/2 portrait:max-lg:h-[85%] portrait:max-lg:w-auto",
-          "landscape:top-1/2 landscape:-translate-y-1/2 landscape:h-150",
-          "lg:top-1/2 lg:-translate-y-1/2 lg:h-150",
-          align === "left"
-            ? "landscape:-right-1/8 lg:-right-1/8"
-            : "landscape:-left-1/8 lg:-left-1/8",
+          fit === "cover"
+            ? "inset-0 h-full w-full object-cover"
+            : cn(
+                "portrait:max-lg:left-1/2 portrait:max-lg:top-1/2 portrait:max-lg:-translate-x-1/2 portrait:max-lg:-translate-y-1/2 portrait:max-lg:h-[85%] portrait:max-lg:w-auto",
+                "landscape:top-1/2 landscape:-translate-y-1/2 landscape:h-150",
+                "lg:top-1/2 lg:-translate-y-1/2 lg:h-150",
+                align === "left"
+                  ? "landscape:-right-1/8 lg:-right-1/8"
+                  : "landscape:-left-1/8 lg:-left-1/8",
+              ),
         )}
       />
       {confidentialVisuals && (

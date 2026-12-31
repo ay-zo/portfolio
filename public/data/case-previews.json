@@ -1,5 +1,16 @@
 [
   {
+    "id": "agentic-harness",
+    "title": "Design at the speed of thought. Products at the speed of judgment.",
+    "year": "2026",
+    "tags": ["Agentic AI", "Design + Dev"],
+    "caseSummary": "Rethinking the role of a product designer in the age of agentic AI",
+    "impact": ["Code as the Canvas", "Taste stays human"],
+    "status": "public",
+    "confidentialVisuals": false,
+    "mockupFit": "cover"
+  },
+  {
     "id": "flight-ops",
     "title": "From reactive fixes to end-to-end optimization",
     "year": "2025",
