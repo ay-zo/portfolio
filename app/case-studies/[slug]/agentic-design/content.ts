@@ -73,10 +73,10 @@ export const squad: SquadContent = {
 };
 
 export function agentImageSrc(id: string): string {
-  return `/image/case-studies/agentic-harness/agents/${id}.png`;
+  return `/image/case-studies/agentic-design/agents/${id}.png`;
 }
 
-const IMAGE_ROOT = "/image/case-studies/agentic-harness";
+const IMAGE_ROOT = "/image/case-studies/agentic-design";
 
 export interface BeatVisual {
   src: string;

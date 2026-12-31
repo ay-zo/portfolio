@@ -28,7 +28,7 @@ import FlightOpsCaseStudy from "./flight-ops";
 import OffshoreLogisticsCaseStudy from "./offshore-logistics";
 import ArbimonCaseStudy from "./arbimon";
 import AmplifiCaseStudy from "./amplifi";
-import AgenticHarnessCaseStudy from "./agentic-harness";
+import AgenticDesignCaseStudy from "./agentic-design";
 
 /**
  * Registry mapping URL slugs to case study components.
@@ -44,7 +44,7 @@ const CASE_STUDIES: Record<string, React.ComponentType> = {
   "offshore-logistics": OffshoreLogisticsCaseStudy,
   arbimon: ArbimonCaseStudy,
   amplifi: AmplifiCaseStudy,
-  "agentic-harness": AgenticHarnessCaseStudy,
+  "agentic-design": AgenticDesignCaseStudy,
 };
 
 export default function CaseStudyPage({
