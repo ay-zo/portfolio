@@ -258,7 +258,7 @@ export default function Home() {
                   if (heroLine2Done) setLabelDone(true);
                 }}
               >
-                UX Designer // Currently building @ BCG X
+                AI Experience Designer // Currently building @ BCG X
               </motion.p>
 
               {/* "Hey, I'm Andy" — typewriter reveal, first in the cascade */}
