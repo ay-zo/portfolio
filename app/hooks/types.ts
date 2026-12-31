@@ -31,4 +31,6 @@ export interface CasePreview {
    * conservative behavior for new previews.
    */
   confidentialVisuals?: boolean;
+  /** "cover" fills the home tile edge to edge; omit for device mockups. */
+  mockupFit?: "device" | "cover";
 }

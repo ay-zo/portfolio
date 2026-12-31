@@ -119,6 +119,7 @@ export default function CaseRow({ id, align }: CaseRowProps) {
           id={id}
           align={align}
           confidentialVisuals={casePreview?.confidentialVisuals !== false}
+          fit={casePreview?.mockupFit}
         />
       </motion.div>
 

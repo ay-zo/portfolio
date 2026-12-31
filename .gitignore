@@ -39,3 +39,15 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# claude: local skills, generated memory index, project learnings
+.claude/*
+MEMORY.md
+polisher-workspace/*
+inventor-workspace/
+
+# agentic-harness working material (kept local)
+/docs/agentic-harness.md
+/docs/agentic-harness-narrative-notes.md
+/scripts/normalize-agent-avatars.mjs
+/scripts/record-network-loop.mjs

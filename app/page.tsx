@@ -323,7 +323,7 @@ export default function Home() {
       </div>
 
       <div className="flex flex-col items-center justify-center w-full h-full pt-10 gap-8 pb-8">
-        {casePreviews?.slice(0, 3).map((casePreview, i) => (
+        {casePreviews?.slice(0, 4).map((casePreview, i) => (
           <div
             key={casePreview.id}
             id={i === 0 ? "work" : undefined}
@@ -332,12 +332,12 @@ export default function Home() {
             <CaseRow
               key={casePreview.id}
               id={casePreview.id}
-              align={i % 2 === 0 ? "left" : "right"}
+              align={i % 2 === 0 ? "right" : "left"}
             />
           </div>
         ))}
       </div>
-      <OlderWorkSection casePreviews={casePreviews?.slice(3, 6)} />
+      <OlderWorkSection casePreviews={casePreviews?.slice(4, 7)} />
 
       <Footer />
     </div>
