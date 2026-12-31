@@ -12,14 +12,14 @@ import {
   READING_COLUMN,
   Reveal,
   SpreadLine,
-} from "./agentic-harness/beat";
-import CanvasBeat from "./agentic-harness/canvas-beat";
-import ClosingFinale from "./agentic-harness/closing-finale";
-import { beats } from "./agentic-harness/content";
-import Hero from "./agentic-harness/hero";
-import SquadLineup from "./agentic-harness/squad-lineup";
+} from "./agentic-design/beat";
+import CanvasBeat from "./agentic-design/canvas-beat";
+import ClosingFinale from "./agentic-design/closing-finale";
+import { beats } from "./agentic-design/content";
+import Hero from "./agentic-design/hero";
+import SquadLineup from "./agentic-design/squad-lineup";
 
-export default function AgenticHarnessCaseStudy() {
+export default function AgenticDesignCaseStudy() {
   const lineupLabelId = useId();
   const { canvas, speed, consistency, lineup, sight, exit } = beats;
 
